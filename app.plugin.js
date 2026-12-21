@@ -7,11 +7,12 @@ const {
 } = require('expo/config-plugins');
 const pkg = require('./package.json');
 const { verifyLicenseKey } = require('./plugin/license');
-const { sendBuildTelemetry } = require('./plugin/telemetry');
+const { internalBuild, sendBuildTelemetry } = require('./plugin/telemetry');
 
 const DEFAULT_CAMERA_PERMISSION = 'Allow $(PRODUCT_NAME) to access your camera to scan license plates.';
 const LICENSE_META = 'app.parkr.alpr.LICENSE_KEY';
 const TELEMETRY_META = 'app.parkr.alpr.TELEMETRY_ENABLED';
+const INTERNAL_META = 'app.parkr.alpr.INTERNAL';
 
 function licenseState(key, appId, platform) {
   const result = verifyLicenseKey(key, appId);
@@ -45,6 +46,8 @@ const withAlpr = (config, props = {}) => {
     }
     if (licenseKey) config.modResults.AlprLicenseKey = licenseKey;
     if (typeof telemetry === 'boolean') config.modResults.AlprTelemetryEnabled = telemetry;
+    if (internalBuild()) config.modResults.AlprInternal = true;
+    else delete config.modResults.AlprInternal;
     return config;
   });
 
@@ -54,6 +57,8 @@ const withAlpr = (config, props = {}) => {
     if (typeof telemetry === 'boolean') {
       AndroidConfig.Manifest.addMetaDataItemToMainApplication(app, TELEMETRY_META, String(telemetry));
     }
+    if (internalBuild()) AndroidConfig.Manifest.addMetaDataItemToMainApplication(app, INTERNAL_META, 'true');
+    else AndroidConfig.Manifest.removeMetaDataItemFromMainApplication(app, INTERNAL_META);
     return config;
   });
 

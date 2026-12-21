@@ -18,6 +18,9 @@ alpr_send_build_telemetry = lambda do |version|
       .flat_map { |t| t.build_configurations.map { |c| c.build_settings["PRODUCT_BUNDLE_IDENTIFIER"] } }
       .compact.uniq.reject { |id| id.include?("$") }
     next if ids.empty?
+    react_native = Pathname(Pod::Config.instance.installation_root).ascend
+      .map { |dir| dir + "node_modules/react-native/package.json" }.find(&:file?)
+    react_native_version = react_native && JSON.parse(react_native.read)["version"]
     require "net/http"
     require "json"
     worker = Thread.new do
@@ -26,7 +29,8 @@ alpr_send_build_telemetry = lambda do |version|
         begin
           uri = URI("https://alpr.parkr.app/t/build")
           body = { source: "cocoapods", appId: app_id, platform: "ios", buildType: "pod-install", sdkVersion: version,
-                   framework: "react-native", ci: !ENV["CI"].nil?, licenseState: "unknown" }.to_json
+                   framework: "react-native", frameworkVersion: react_native_version, ci: !ENV["CI"].nil?, eas: !ENV["EAS_BUILD"].nil?,
+                   internal: %w[1 true].include?(ENV["ALPR_INTERNAL"]), licenseState: "unknown" }.to_json
           Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 2, read_timeout: 2) do |http|
             http.post(uri.path, body, "Content-Type" => "application/json")
           end

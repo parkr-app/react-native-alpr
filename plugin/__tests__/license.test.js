@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const { PUBLIC_KEYS, verifyLicenseKey } = require('../license');
-const { telemetryDisabled } = require('../telemetry');
+const { internalBuild, telemetryDisabled } = require('../telemetry');
 
 const { privateKey, publicKey } = crypto.generateKeyPairSync('ed25519');
 const publicKeys = { test: publicKey.export({ format: 'der', type: 'spki' }).subarray(-32).toString('base64url') };
@@ -48,6 +48,12 @@ test('honors DO_NOT_TRACK and ALPR_TELEMETRY', () => {
   assert.equal(telemetryDisabled({ DO_NOT_TRACK: 'False' }), false);
   assert.equal(telemetryDisabled({ ALPR_TELEMETRY: 'false' }), true);
   assert.equal(telemetryDisabled({ ALPR_TELEMETRY: '1' }), false);
+});
+
+test('marks internal builds only when asked to', () => {
+  assert.equal(internalBuild({}), false);
+  assert.equal(internalBuild({ ALPR_INTERNAL: '0' }), false);
+  assert.equal(internalBuild({ ALPR_INTERNAL: '1' }), true);
 });
 
 test('uses the same public keys as the Gradle build check', () => {
