@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Forgetful Gate",
+    "slug": "forgetful-gate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "app.parkr.forgetfulgate"
+    },
+    "android": {
+      "package": "app.parkr.forgetfulgate"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "react-native-alpr",
+        {
+          "cameraPermission": "Plates are read on this phone. Unknown plates are never saved.",
+          "telemetry": false
+        }
+      ]
+    ]
+  }
+}
