@@ -16,7 +16,7 @@ npm install
 npm run ios
 ```
 
-Use `npm run android` for Android. The app needs a development build and does not run in Expo Go. On a simulator, the **Resident** and **Stranger** buttons stand in for arriving cars. Add `EL 64433` to the list to let the resident in.
+Use `npm run android` for Android. The app needs a development build and does not run in Expo Go. On a simulator, the **Resident** and **Stranger** buttons stand in for arriving cars. Add `RWDYBOY` to the list to let the resident in.
 
 `DO_NOT_TRACK=1` turns off the SDK's build-time report. Runtime telemetry is turned off in `app.json`.
 
@@ -36,5 +36,5 @@ Run the tests with `npm test`.
 
 ## Photo credits
 
-- `assets/arrivals/resident.jpg`: [Nissan e-NV200 in Norway 2015](https://commons.wikimedia.org/wiki/File:Nissan_e-NV200_in_Norway_2015.jpg), Norsk Elbilforening, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped
-- `assets/arrivals/stranger.jpg`: [Skoda Kodiaq TV2 Sporten](https://commons.wikimedia.org/wiki/File:Skoda_Kodiaq_TV2_Sporten_Norway_plate_(48820056937).jpg), crash71100, CC0, cropped
+- `assets/arrivals/resident.jpg`: [License plates in Petaluma](https://commons.wikimedia.org/wiki/File:License_plates_in_Petaluma_-_July_2025_-_Sarah_Stierch_01.jpg), Missvain, CC0, cropped
+- `assets/arrivals/stranger.jpg`: [Driving Google Self-Driving Car](https://commons.wikimedia.org/wiki/File:Driving_Google_Self-Driving_Car.jpg), Steve Jurvetson, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped
