@@ -38,8 +38,8 @@ One license key covers your app on every platform.
 | Expo and React Native | `react-native-alpr` on npm | [parkr-app/react-native-alpr](https://github.com/parkr-app/react-native-alpr) |
 | iOS (Swift) | `AlprKit` through Swift Package Manager | [parkr-app/alpr-ios](https://github.com/parkr-app/alpr-ios) |
 | Android (Kotlin) | `app.parkr:alpr` | [parkr-app/alpr-android](https://github.com/parkr-app/alpr-android) |
-| Flutter | `flutter_alpr`, in development | [parkr-app/flutter_alpr](https://github.com/parkr-app/flutter_alpr) |
-| Capacitor | `capacitor-alpr`, in development | [parkr-app/capacitor-alpr](https://github.com/parkr-app/capacitor-alpr) |
+| Flutter | `flutter_alpr` on pub.dev | [parkr-app/flutter_alpr](https://github.com/parkr-app/flutter_alpr) |
+| Capacitor | `capacitor-alpr` on npm | [parkr-app/capacitor-alpr](https://github.com/parkr-app/capacitor-alpr) |
 
 ## Supported countries
 
